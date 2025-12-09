@@ -1,0 +1,63 @@
+spring:
+  datasource:
+    # 1. 核心连接信息 (必须放在最外层，Starter 才能读到)
+    type: com.alibaba.druid.pool.DruidDataSource
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://localhost:3306/ry-vue?useUnicode=true&characterEncoding=utf8&zeroDateTimeBehavior=convertToNull&useSSL=true&serverTimezone=GMT%2B8
+    username: root
+    password: test
+
+    # 2. Druid 连接池配置 (下沉到 druid 节点)
+    druid:
+      # 初始连接数
+      initial-size: 5
+      # 最小连接池数量
+      min-idle: 10
+      # 最大连接池数量
+      max-active: 20
+      # 获取连接等待超时的时间
+      max-wait: 60000
+      # 连接超时时间
+      connect-timeout: 30000
+      # 网络超时时间
+      socket-timeout: 60000
+      # 间隔多久才进行一次检测，检测需要关闭的空闲连接，单位是毫秒
+      time-between-eviction-runs-millis: 60000
+      # 一个连接在池中最小生存的时间，单位是毫秒
+      min-evictable-idle-time-millis: 300000
+      # 一个连接在池中最大生存的时间，单位是毫秒
+      max-evictable-idle-time-millis: 900000
+      # 检测连接是否有效
+      validation-query: SELECT 1 FROM DUAL
+      test-while-idle: true
+      test-on-borrow: false
+      test-on-return: false
+
+      # 3. 过滤器配置 (stat, wall, slf4j)
+      # 显式启用统计和防火墙
+      filters: stat,wall
+      
+      # Web 监控页配置 (http://localhost:8080/druid)
+      stat-view-servlet:
+        enabled: true
+        url-pattern: /druid/*
+        login-username: ruoyi
+        login-password: 123456
+        # allow: # 不填则允许所有访问
+      
+      # Web 监控采集
+      web-stat-filter:
+        enabled: true
+        url-pattern: "/*"
+        exclusions: "*.js,*.gif,*.jpg,*.png,*.css,*.ico,/druid/*"
+
+      # 过滤器具体配置
+      filter:
+        stat:
+          # 慢SQL记录 (超过1秒)
+          log-slow-sql: true
+          slow-sql-millis: 1000
+          merge-sql: true
+        wall:
+          config:
+            multi-statement-allow: true
